@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_have_ranges_load",
+  "source_file": "utl-find-gaps-in-drug-prescriptions-ranges.sas",
+  "source_blob_sha": "74835866fb6d81d71948e016bec3ca74e4a3d776",
+  "source_commit": "66f0ea3cfb31afdccda5a12435247bd771d1202f",
+  "notes": "The repo's .sas file interleaves prose/log output with two solutions (PROC SQL self-join, and a hash-object/hiter approach) to a drug-prescription gap-finding problem. Extracted the data have; cards4 block (ID/BEG/END ranges) verbatim and added a proc print so the run produces visible output. Both of the repo's actual gap-finding solutions were tried against the live API during this run and each tripped a distinct, confirmed Jenner engine bug (a PROC SQL correlated-subquery scope-resolution bug, and a hash-iterator PDV variable-binding bug) rather than a script error -- both were verified against SAS 9.4 documentation and a sas-expert BUG verdict, and regression tests were filed upstream in set/ rather than reported here. This bundle ships the one piece of their code that is both faithful to what they wrote and runs cleanly: the sample data load."
+}
